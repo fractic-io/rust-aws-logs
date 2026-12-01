@@ -109,23 +109,23 @@ impl<T: Serialize + Send + Sync + MetricExport> LogsUtil<T> {
             payload: P,
         }
         #[derive(Serialize)]
-        #[allow(non_snake_case)]
+        #[serde(rename_all = "PascalCase")]
         struct EmfAws {
-            Timestamp: i64,
-            CloudWatchMetrics: Vec<EmfMetricDirective>,
+            timestamp: i64,
+            cloud_watch_metrics: Vec<EmfMetricDirective>,
         }
         #[derive(Serialize)]
-        #[allow(non_snake_case)]
+        #[serde(rename_all = "PascalCase")]
         struct EmfMetricDirective {
-            Namespace: String,
-            Dimensions: Vec<Vec<String>>,
-            Metrics: Vec<EmfMetricDefinition>,
+            namespace: String,
+            dimensions: Vec<Vec<String>>,
+            metrics: Vec<EmfMetricDefinition>,
         }
         #[derive(Serialize)]
-        #[allow(non_snake_case)]
+        #[serde(rename_all = "PascalCase")]
         struct EmfMetricDefinition {
-            Name: String,
-            Unit: String,
+            name: String,
+            unit: String,
         }
 
         let ts = chrono::Utc::now().timestamp_millis();
@@ -144,13 +144,13 @@ impl<T: Serialize + Send + Sync + MetricExport> LogsUtil<T> {
 
         let emf = EmfRoot {
             aws: EmfAws {
-                Timestamp: ts,
-                CloudWatchMetrics: vec![EmfMetricDirective {
-                    Namespace: item.metric_namespace().to_string(),
-                    Dimensions: vec![dims_keys],
-                    Metrics: vec![EmfMetricDefinition {
-                        Name: item.metric_name().to_string(),
-                        Unit: item.metric_unit().to_string(),
+                timestamp: ts,
+                cloud_watch_metrics: vec![EmfMetricDirective {
+                    namespace: item.metric_namespace().to_string(),
+                    dimensions: vec![dims_keys],
+                    metrics: vec![EmfMetricDefinition {
+                        name: item.metric_name().to_string(),
+                        unit: item.metric_unit().to_string(),
                     }],
                 }],
             },
