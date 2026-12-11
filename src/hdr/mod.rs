@@ -8,7 +8,7 @@ pub use crate::util::{LogConfig, LogsUtil, MetricExport, StreamNaming};
 pub use crate::context::*;
 
 // The seam between the util and the AWS SDK, which a test swaps.
-pub use crate::util::backend::LogsBackend;
+pub use crate::util::backend::{CtxHasLogsBackend, LogsBackend};
 
 // Errors.
 pub use crate::errors::{CloudWatchCalloutError, CloudWatchInvalidOperation, LogGroupNotFound};
