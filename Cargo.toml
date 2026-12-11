@@ -9,6 +9,7 @@ repository = "https://github.com/fractic-io/rust-aws-logs"
 readme = "README.md"
 keywords = ["aws", "cloudwatch", "logging", "metrics"]
 categories = ["api-bindings"]
+exclude = ["/AGENTS.md", "/CLAUDE.md", "/_"]
 
 [dependencies]
 async-trait = "^0.1.80"
