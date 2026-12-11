@@ -1,17 +1,24 @@
 [package]
 name = "fractic-aws-logs"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Mart van Buren <mart@fractic.io>"]
 edition = "2021"
+description = "Writes structured log events and metrics to AWS CloudWatch Logs."
+license = "MIT"
+repository = "https://github.com/fractic-io/rust-aws-logs"
+readme = "README.md"
+keywords = ["aws", "cloudwatch", "logging", "metrics"]
+categories = ["api-bindings"]
+exclude = ["/AGENTS.md", "/CLAUDE.md", "/_"]
 
 [dependencies]
 async-trait = "^0.1.80"
 aws-config = "^1.5.1"
 aws-sdk-cloudwatchlogs = "^1.54.0"
 chrono = "^0.4.38"
-fractic-context = { git = "https://github.com/fractic-io/rust-context.git" }
-fractic-core = { git = "https://github.com/fractic-io/rust-core.git" }
-fractic-server-error = { git = "https://github.com/fractic-io/rust-server-error.git" }
+fractic-context = { version = "2.1.0", git = "https://github.com/fractic-io/rust-context.git" }
+fractic-core = { version = "0.2.0", git = "https://github.com/fractic-io/rust-core.git" }
+fractic-server-error = { version = "0.6.0", git = "https://github.com/fractic-io/rust-server-error.git" }
 mime_guess = "^2.0.5"
 mockall = "^0.15.0"
 serde = { version = "^1.0.203", features = ["derive"] }

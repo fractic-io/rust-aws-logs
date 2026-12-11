@@ -1,5 +1,8 @@
-mod context;
-pub mod errors;
-pub mod util;
+#![doc = include_str!("../README.md")]
 
-pub use context::*;
+mod context;
+mod errors;
+mod util;
+
+mod hdr;
+pub use hdr::*;
